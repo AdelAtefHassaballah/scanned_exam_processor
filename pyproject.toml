@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scanned-exam-processor"
+version = "1.0.0"
+description = "Robust OpenCV pipeline for scanned exam sheet processing"
+requires-python = ">=3.10"
+dependencies = [
+  "opencv-python",
+  "numpy",
+  "pdf2image",
+  "pyzbar",
+]
+
+[project.scripts]
+process-exams = "exam_processor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["exam_processor*"]
+
